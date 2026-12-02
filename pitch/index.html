@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cheaper Town Hall DEMO</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* One column, picture-first: hero, chips, growth strip, loop, details, facts. Forest green + forge gold. */
+:root{--bg:#f3f5ef;--fg:#1c2a22;--muted:#56665c;--panel:#e4eadf;--line:#c3cfbd;--accent:#8a6a14;--accent-fg:#fff;--green:#2f6b45;
+--btn:#e0b94a;--btn-fg:#1a1405;--shade:rgba(8,16,11,.82);
+--display:'Cinzel',Georgia,'Times New Roman',serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a14;--fg:#e8eee6;--muted:#9fb0a4;--panel:#172a1f;--line:#294435;--accent:#e0b94a;--accent-fg:#1a1405;--green:#6fcf92;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a14;--fg:#e8eee6;--muted:#9fb0a4;--panel:#172a1f;--line:#294435;--accent:#e0b94a;--accent-fg:#1a1405;--green:#6fcf92;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;margin:0;padding-block:1.5rem 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:3rem}
+img{display:block;width:100%;height:auto;border-radius:6px}
+h1,h2{font-family:var(--display);margin:0;letter-spacing:.02em;text-wrap:balance}
+h2{font-size:1rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);margin-bottom:1rem}
+p{margin:0}
+
+/* Hero: text over the picture on wide screens, below it on phones */
+.hero{position:relative;border-radius:10px;overflow:hidden;background:#0f1a14}
+.hero img{border-radius:0}
+.hero-text{padding:1.4rem 1.2rem 1.6rem;color:#f3f1e6}
+.hero h1 .demo{font-size:.32em;letter-spacing:.14em;vertical-align:.9em;border:1px solid currentColor;padding:.1em .45em;border-radius:3px;white-space:nowrap}
+.hero h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1;color:#f2c95a;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.hook{font-size:clamp(1.1rem,2.4vw,1.45rem);font-weight:500;margin:.6rem 0 1.2rem;max-width:26ch}
+.play{display:inline-block;background:var(--btn);color:var(--btn-fg);font-weight:600;font-size:1.05rem;text-decoration:none;padding:.8rem 1.6rem;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.play:hover,.play:focus-visible{filter:brightness(1.08)}
+.play:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (min-width:700px){
+  .hero-text{position:absolute;inset:auto auto 0 0;padding:4rem 6rem 2.2rem 2.4rem;background:radial-gradient(ellipse at 0% 100%,var(--shade) 0%,rgba(8,16,11,.5) 50%,transparent 72%)}
+}
+
+/* Highlight chips */
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;list-style:none;padding:0;margin:-1.5rem 0 0}
+.chips li{display:flex;align-items:center;gap:.7rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;font-weight:600}
+.chips svg{flex:none;width:28px;height:28px;color:var(--accent)}
+
+/* Growth strip: the centrepiece */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;list-style:none;padding:0;margin:0}
+.strip figure{margin:0}
+.strip figcaption{display:flex;align-items:baseline;gap:.6rem;margin-top:.5rem}
+.time{font-family:var(--display);font-weight:700;font-size:1.4rem;color:var(--accent)}
+.lab{font-weight:600}
+
+/* Loop */
+.loop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1.5rem;align-items:center}
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.7rem;counter-reset:s}
+.steps li{display:flex;align-items:center;gap:.8rem;counter-increment:s}
+.steps li::before{content:counter(s);flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-weight:700;display:grid;place-items:center}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:.92rem}
+@media (max-width:699px){.loop{grid-template-columns:1fr}}
+
+/* Details: three landscape shots + the phone */
+.details{display:grid;grid-template-columns:1fr 1fr .62fr;grid-template-areas:"a b m" "w w m";gap:1rem}
+.details figure{margin:0;min-width:0}
+.details figcaption{color:var(--muted);font-size:.92rem;margin-top:.4rem}
+.d-a{grid-area:a}.d-b{grid-area:b}.d-w{grid-area:w}.d-m{grid-area:m}
+.d-m img{max-width:300px}
+@media (max-width:699px){.details{grid-template-columns:1fr;grid-template-areas:"a" "b" "w" "m"}.d-m img{max-width:240px}}
+
+/* Facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;list-style:none;padding:0;margin:0}
+.facts li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem;text-align:center}
+.facts b{display:block;font-family:var(--display);font-size:1.6rem;color:var(--accent);line-height:1.1}
+.facts span{color:var(--muted);font-size:.9rem}
+.end{text-align:center}
+</style>
+<style>:root{color-scheme:light dark}html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<main>
+<header class="hero">
+  <img src="pitch-assets/hero.webp" width="1600" height="900" fetchpriority="high"
+       alt="A grown medieval village in a forest clearing at golden hour: houses, workshops, a castle hall and workers on paths">
+  <div class="hero-text">
+    <h1>Cheaper Town Hall <span class="demo">DEMO</span></h1>
+    <p class="hook">Turn one camp in the woods into a thriving kingdom.</p>
+    <a class="play" id="play-link" href="https://dzhuberman.github.io/TZ-Lazarchuk_Maria/" target="_blank" rel="noopener">Play the demo ▸</a>
+  </div>
+</header>
+
+<ul class="chips" aria-label="Highlights">
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11M10 21v-6h4v6"/></svg>No combat. Pure building.</li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Where you build matters.</li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M6 18h6"/><rect x="17" y="8" width="5" height="12" rx="1"/></svg>Desktop and mobile.</li>
+</ul>
+
+<section aria-labelledby="h-grow">
+  <h2 id="h-grow">One run, thirty minutes</h2>
+  <ol class="strip">
+    <li><figure>
+      <img src="pitch-assets/growth-00.webp" width="800" height="529" loading="lazy" alt="Minute one: the camp and a lumber camp alone in a wide forest clearing">
+      <figcaption><span class="time">0:00</span><span class="lab">A lone camp</span></figcaption>
+    </figure></li>
+    <li><figure>
+      <img src="pitch-assets/growth-15.webp" width="800" height="529" loading="lazy" alt="Minute fifteen: the same clearing with a dozen buildings, quarries and a mine">
+      <figcaption><span class="time">15:00</span><span class="lab">A busy village</span></figcaption>
+    </figure></li>
+    <li><figure>
+      <img src="pitch-assets/growth-30.webp" width="800" height="529" loading="lazy" alt="Minute thirty: the clearing filled with workshops, smelters, a castle hall and many workers">
+      <figcaption><span class="time">30:00</span><span class="lab">A kingdom</span></figcaption>
+    </figure></li>
+  </ol>
+</section>
+
+<section aria-labelledby="h-loop">
+  <h2 id="h-loop">The loop</h2>
+  <div class="loop">
+    <ol class="steps">
+      <li><div><b>Gather</b><span>Tap trees and rocks</span></div></li>
+      <li><div><b>Build</b><span>Pick the right spot</span></div></li>
+      <li><div><b>Upgrade</b><span>Level up and specialise</span></div></li>
+      <li><div><b>Unlock</b><span>Something new every few minutes</span></div></li>
+    </ol>
+    <img src="pitch-assets/build-bar.webp" width="1200" height="675" loading="lazy"
+         alt="Game screen with the resource bar, next goal card and the open build tray listing eleven buildings and their costs">
+  </div>
+</section>
+
+<section aria-labelledby="h-look">
+  <h2 id="h-look">A living base</h2>
+  <div class="details">
+    <figure class="d-a">
+      <img src="pitch-assets/workers.webp" width="1000" height="563" loading="lazy" alt="Close-up: workers with pickaxes mining an ore deposit beside a sawmill and lumber camp">
+      <figcaption>Workers chop, mine and haul every load.</figcaption>
+    </figure>
+    <figure class="d-b">
+      <img src="pitch-assets/construction.webp" width="1000" height="563" loading="lazy" alt="A house under construction inside a wooden scaffold with floating hammers and a progress bar">
+      <figcaption>Buildings rise in stages.</figcaption>
+    </figure>
+    <figure class="d-w">
+      <img src="pitch-assets/upgrade-web.webp" width="1000" height="636" loading="lazy" alt="The upgrades window: a radial web of upgrade nodes grouped by building, with a detail panel and Buy button">
+      <figcaption>Choose your path through 150+ upgrades.</figcaption>
+    </figure>
+    <figure class="d-m">
+      <img src="pitch-assets/mobile.webp" width="520" height="1125" loading="lazy" alt="The game on a phone in portrait: resource bar, goal card, village and build buttons">
+      <figcaption>Touch-ready, portrait or landscape.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section aria-labelledby="h-facts">
+  <h2 id="h-facts">At a glance</h2>
+  <ul class="facts">
+    <li><b>30+ min</b><span>demo</span></li>
+    <li><b>12</b><span>buildings</span></li>
+    <li><b>150+</b><span>upgrades</span></li>
+    <li><b>New map</b><span>every run</span></li>
+    <li><b>5 eras</b><span>planned</span></li>
+  </ul>
+</section>
+
+<p class="end"><a class="play" href="https://dzhuberman.github.io/TZ-Lazarchuk_Maria/" target="_blank" rel="noopener">Play the demo ▸</a></p>
+</main>
+
+</body>
+</html>
